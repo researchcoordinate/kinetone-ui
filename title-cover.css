@@ -1,0 +1,56 @@
+/*
+ * 表紙（全画面の絵＋題名）の決まり。**スマホの縦でも、ピクトが左右からはみ出さず、題名が改行されない。**
+ *
+ * 2026-12-09 本人「スマホで表紙のピクトがズレるのはすべてのコンテンツがそうなっている気がする。
+ * 一律に修正し、決まりやテンプレートのようなものを作れないか」。
+ * 各ゲームの表紙の絵（canvas）は、ピクトや周りの物の大きさを **画面の高さ** で決めている。
+ * 横長（テレビ・パソコン）ではそれで良いが、スマホの縦（例 390×844）では高さに対して幅が足りず、
+ * 肩や腕・左右の物が画面の外へ出ていた。題名も高さ（13vh）だけで決めていたので、幅に入らず改行していた。
+ *
+ * 決まり（README の「表紙の決まり」）：
+ *   1. 絵の大きさは高さだけでなく幅からも決める。**縦長の画面では、絵を幅に合わせた帯にして下に置く**
+ *      （帯の高さ = 幅 ÷ --kt-cover-aspect）。絵の中は今までどおり「高さ」で描けばよい。
+ *      横長の画面では帯 = 画面いっぱいなので、見た目は変わらない。
+ *   2. 題名は幅でも抑え（幅 ÷ 字数）、改行しない（white-space: nowrap）。
+ *   3. 字は 16px より小さくしない。
+ *
+ * 使い方：
+ *   <div class="title-full kt-cover" style="--kt-cover-aspect: 1.2">
+ *     <canvas class="title-demo kt-cover-stage" />
+ *     <h1 class="title-full__name kt-cover-name" style="--kt-cover-chars: 4">風船わり</h1>
+ *   </div>
+ *
+ * 変数（どれも表紙の要素か、その親に書く）：
+ *   --kt-cover-aspect     絵がはみ出さずに収まる、いちばん細い「幅 ÷ 高さ」。既定 1.2。
+ *                         ピクトの両脇に物（穴・かご・旗など）が並ぶ絵は大きめ（1.3〜1.6）にする。
+ *                         画面がこれより細いと、絵を幅に合わせた帯にして下に置く。
+ *   --kt-cover-name-size  横長での題名の大きさ。これまで各ゲームが書いていた値をそのまま入れる。
+ *                         既定 clamp(56px, 13vh, 160px)。
+ *   --kt-cover-chars      題名の字数（いちばん長い題名）。幅 ÷ 字数 より大きくしない。既定 5。
+ *
+ * 帯の上の空いた所は、表紙の地（.kt-cover を付けた要素の background）が見える。
+ * 絵の空の色に合わせて、各ゲームの CSS で background を決めておくこと。
+ *
+ * 詳細度を 2 段（.kt-cover .kt-cover-stage）にしてあるので、各ゲームの .title-demo { inset: 0 } より
+ * 後に読んでも先に読んでも、こちらが勝つ。
+ */
+
+.kt-cover .kt-cover-stage {
+  position: absolute;
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  /* 横長では 100%（今までどおり）。縦長では 幅 ÷ aspect の帯 */
+  height: min(100%, calc(100vw / var(--kt-cover-aspect, 1.2)));
+}
+
+.kt-cover .kt-cover-name {
+  /*
+   * 横長での大きさ（--kt-cover-name-size）を、幅 ÷ 字数 で抑える。88vw は letter-spacing と左右の余白のぶん。
+   * 下限 16px は「スマホの字は 16px 以上」の決まり。
+   */
+  font-size: max(16px, min(var(--kt-cover-name-size, clamp(56px, 13vh, 160px)), calc(88vw / var(--kt-cover-chars, 5))));
+  white-space: nowrap;
+}
