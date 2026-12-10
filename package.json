@@ -1,20 +1,30 @@
 {
   "name": "@kinetone/ui",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": false,
   "type": "module",
-  "description": "画面づくりの共通 CSS（明るい地の系統・全アプリ共通・依存なし）",
+  "description": "画面づくりの共通 CSS（明るい地の系統・全アプリ共通・依存なし）と、結果画面の休憩の読み上げ（rest-voice）",
   "exports": {
     "./global.css": "./global.css",
     "./tokens.css": "./tokens.css",
-    "./title-cover.css": "./title-cover.css"
+    "./title-cover.css": "./title-cover.css",
+    "./rest-voice": {
+      "types": "./rest-voice.d.ts",
+      "default": "./rest-voice.js"
+    }
   },
   "files": [
-    "*.css"
+    "*.css",
+    "rest-voice.js",
+    "rest-voice.d.ts",
+    "voice/rest.mp3"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/researchcoordinate/kinetone-ui.git"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "scripts": {
+    "embed": "node embed-rest-voice.mjs"
+  }
 }

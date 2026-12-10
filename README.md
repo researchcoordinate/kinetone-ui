@@ -199,3 +199,26 @@ kinetone-tree では「動き量メーター」、kinetone-kikyu では「気球
 地に対して、本文は 4.5:1、大きな文字でも 3:1 を必ず超えること。
 高齢者はコントラスト感度が落ちるので、規格ぎりぎりではなく余裕を持たせてください。
 既存の変数のコメントに実測のコントラスト比を書いてあります。足すときも同じように書いてください。
+
+## 休憩の読み上げ（rest-voice）
+
+結果画面の「少し、休憩しましょう。」は、**全レクでここの部品を読みます**（v0.5.0・2026-12-10）。
+文言・声（`voice/rest.mp3` を `rest-voice.js` に埋め込んだもの）・読むタイミングがここ 1 か所にあるので、
+各リポジトリで rest.mp3 を作ったり、読む処理を書いたりしません。
+
+```ts
+import { REST_TEXT, REST_VOICE_URL, scheduleRestVoice } from '@kinetone/ui/rest-voice'
+
+// 案内音声の一覧に足す（voice.ts）。mp3 も文言もここから
+recordings.rest = REST_VOICE_URL
+texts.rest = REST_TEXT
+
+// 結果画面に入ったら（React なら useEffect の中で）。前の読み上げが終わってから 1 回だけ読む
+useEffect(() => {
+  if (phase !== 'result') return
+  return scheduleRestVoice({ play: () => playVoice('rest'), isSpeaking, onSpeakingChange })
+}, [phase])
+```
+
+- 声は各レクの案内音声と**同じ `<audio>` で鳴らす**（iPad は要素を使い回さないと 2 つ目から鳴らない）。
+- 声を直すときは `voice/rest.mp3` を差し替えて `npm run embed` を打ち、版を上げる。各レクはタグを上げるだけ。
