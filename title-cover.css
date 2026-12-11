@@ -12,7 +12,7 @@
  *      （帯の高さ = 幅 ÷ --kt-cover-aspect）。絵の中は今までどおり「高さ」で描けばよい。
  *      横長の画面では帯 = 画面いっぱいなので、見た目は変わらない。
  *   2. 題名は幅でも抑え（幅 ÷ 字数）、改行しない（white-space: nowrap）。
- *   3. 字は 16px より小さくしない。
+ *   3. 字は 20px（--fs-floor）より小さくしない。
  *
  * 使い方：
  *   <div class="title-full kt-cover" style="--kt-cover-aspect: 1.2">
@@ -49,8 +49,8 @@
 .kt-cover .kt-cover-name {
   /*
    * 横長での大きさ（--kt-cover-name-size）を、幅 ÷ 字数 で抑える。88vw は letter-spacing と左右の余白のぶん。
-   * 下限 16px は「スマホの字は 16px 以上」の決まり。
+   * 下限は全画面共通の 20px（--fs-floor。tokens.css を読んでいないページでも 20px）。
    */
-  font-size: max(16px, min(var(--kt-cover-name-size, clamp(56px, 13vh, 160px)), calc(88vw / var(--kt-cover-chars, 5))));
+  font-size: max(var(--fs-floor, 20px), min(var(--kt-cover-name-size, clamp(56px, 13vh, 160px)), calc(88vw / var(--kt-cover-chars, 5))));
   white-space: nowrap;
 }
