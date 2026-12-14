@@ -42,12 +42,18 @@
 
   --bad: #c02626; /* 5.4:1 */
 
-  /* 離れた位置から読めるよう、下限を大きめに取る */
+  /*
+   * 離れた位置から読めるよう、下限を大きめに取る。
+   * 2026-12-12 本人「遠くから見にくい小さすぎる文字は絶対に出ないように」→ **どの字も 20px より小さくしない。**
+   * --fs-floor はその下限。各アプリで font-size を直に書くときも max(var(--fs-floor), …) で守る。
+   * --fs-sm（以前 16px〜）・--fs-md（以前 18.4px〜）はこの下限を割っていたので引き上げた（v0.7.0）。
+   */
+  --fs-floor: 20px;
   --fs-hero: clamp(2.6rem, 6.4vw, 5rem);
   --fs-xl: clamp(2rem, 4.4vw, 3.4rem);
   --fs-lg: clamp(1.5rem, 2.8vw, 2.2rem);
-  --fs-md: clamp(1.15rem, 2vw, 1.6rem);
-  --fs-sm: clamp(1rem, 1.5vw, 1.25rem);
+  --fs-md: clamp(1.3rem, 2vw, 1.6rem); /* 20.8px〜 */
+  --fs-sm: clamp(var(--fs-floor), 1.5vw, 1.4rem); /* 20px〜22.4px */
 
   --radius: 20px;
 }
