@@ -1,9 +1,9 @@
 {
   "name": "@kinetone/ui",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": false,
   "type": "module",
-  "description": "画面づくりの共通 CSS（明るい地の系統・全アプリ共通・依存なし）と、結果画面の休憩の読み上げ（rest-voice）",
+  "description": "画面づくりの共通 CSS（明るい地の系統・全アプリ共通・依存なし）と、結果画面の休憩の読み上げ（rest-voice）と、当たりの手ごたえ（hit-juice）",
   "exports": {
     "./global.css": "./global.css",
     "./tokens.css": "./tokens.css",
@@ -11,11 +11,17 @@
     "./rest-voice": {
       "types": "./rest-voice.d.ts",
       "default": "./rest-voice.js"
+    },
+    "./hit-juice": {
+      "types": "./hit-juice.d.ts",
+      "default": "./hit-juice.js"
     }
   },
   "files": [
     "*.css",
     "rest-voice.js",
+    "hit-juice.js",
+    "hit-juice.d.ts",
     "rest-voice.d.ts",
     "voice/rest.mp3"
   ],
