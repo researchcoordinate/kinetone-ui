@@ -225,3 +225,37 @@ useEffect(() => {
 - 「終わった」の知らせが届かなくても、結果画面に入ってから `REST_MAX_WAIT_MS`（12 秒・暫定）たったら必ず 1 回読む（v0.6.0・2026-12-12）。
   締めの声がとても長いゲームは `maxWaitMs` で延ばす。
 - 声を直すときは `voice/rest.mp3` を差し替えて `npm run embed` を打ち、版を上げる。各レクはタグを上げるだけ。
+
+## 当たりの手ごたえ（hit-juice）
+
+数を数える「みんなで動く」レクの遊ぶ画面に、**ゲームらしい手ごたえ**を足す部品です（v0.8.0・2026-12-17。もぐらで試作して本人確認）。
+
+- 当てた所に「+1」が浮かんで消える（特別な物＝金色は大きく金字）
+- 続けて当てると、当たりの音に重ねて澄んだ音がドレミと上がる（2.5 秒あくと黙ってドに戻る。**画面には出さない**）
+- 10 個ごと（`every` で変えられる）に「10匹！」と大きく出し、色とりどりの紙吹雪とファンファーレ
+- 上の帯の数字がポンと弾む（`.hud-bump`）・残り 10 秒は残り時間を大きく（`.hud-time--last`）。CSS は global.css にある
+
+```ts
+import { createJuice, drawJuice, juiceHit, playMilestone, playStreakNote, stepJuice, LAST_SEC } from '@kinetone/ui/hit-juice'
+
+// game.ts（step() に入れてよい。canvas も音も時計も触らない）
+state.juice = createJuice()                      // createState() で
+stepJuice(state.juice, dt)                        // step() で毎コマ
+state.count++
+const hit = juiceHit(state.juice, { x, y, gold, count: state.count, rand })  // 当てたとき
+result.streaks.push(hit.streak); if (hit.milestone !== null) result.milestone = hit.milestone
+drawJuice(ctx, state.juice, { w, h, unit, unitLabel: '匹' })              // draw() のいちばん最後
+
+// App.tsx（音は画面側で。AudioContext は audio.ts のもの）
+for (const n of streaks) playStreakNote(audioCtx, n)
+if (milestone !== null) playMilestone(audioCtx)
+
+// 帯
+<b key={hud.count} className={hud.count > 0 ? 'hud-bump' : undefined}>{hud.count}</b>
+<span key={hud.left <= LAST_SEC ? Math.ceil(hud.left) : 'time'}
+      className={hud.left <= LAST_SEC ? 'hud-time hud-time--last' : 'hud-time'}>残り{minSec(hud.left)}</span>
+```
+
+- **守ること**: 数は減らさない。失敗の音や文字を出さない。続けて当てた数は画面に出さない。「ラストスパート」など急かす言葉を足さない（CLAUDE.md 3 章）。
+- 節目の文字は上の帯のすぐ下（`MILESTONE_Y` 0.17）に出す。遊ぶ物を隠すレクは `milestoneY` で動かす。
+- 「+1」と「○匹！」は仮の文言。値はどれも暫定。

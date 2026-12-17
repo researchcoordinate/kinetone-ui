@@ -153,3 +153,41 @@ body {
   font-weight: 700;
   line-height: 1.7;
 }
+
+/*
+  当たりの手ごたえ（hit-juice.js と組みで使う。2026-12-17）。遊ぶ画面の上の帯（各レクの .hud）に付ける。
+  - .hud-bump … 数が増えた瞬間に、数字がポンと大きくなって戻る。数ごとに React の key を変えて、頭から流し直す
+  - .hud-time--last … 残り LAST_SEC（10）秒から、残り時間を大きく、数の色（--accent）にして、1 秒ごとに小さく脈打つ。
+    秒ごとに key を変える。**急かす言葉は出さない**（見せ方だけ変える）
+  各レクの .hud-time より強く効くよう、.hud-time を重ねて書く（game.css は global.css のあとに読まれる）。
+  動きを減らす設定の端末では動かさない（大きさと色だけ変える）
+*/
+.hud-bump {
+  display: inline-block;
+  animation: kt-hud-bump 0.35s ease-out;
+}
+
+@keyframes kt-hud-bump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.45); }
+  100% { transform: scale(1); }
+}
+
+.hud-time.hud-time--last {
+  display: inline-block;
+  font-size: var(--fs-hero);
+  color: var(--accent);
+  animation: kt-hud-pulse 1s ease-out;
+}
+
+@keyframes kt-hud-pulse {
+  0% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-bump,
+  .hud-time.hud-time--last {
+    animation: none;
+  }
+}
